@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwfnaolsnqc6j"]
+
+[ext_resource type="Texture2D" uid="uid://d0wp2c40u3jtk" path="res://Assets/Sprites/Gemini_Generated_Image_r41s6hr41s6hr41s.png" id="1_lewee"]
+[ext_resource type="Script" uid="uid://dqrfcv61a7181" path="res://Components/move_component.gd" id="2_ov5t3"]
+
+[node name="Laser" type="Node2D"]
+rotation = -1.5707964
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lewee")
+region_enabled = true
+region_rect = Rect2(1342, 612.01404, 154, 55)
+
+[node name="MoveComponent" type="Node" parent="."]
+script = ExtResource("2_ov5t3")
+velocity = Vector2(0, -200)
+metadata/_custom_type_script = "uid://dqrfcv61a7181"

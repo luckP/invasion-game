@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://demmy1dqvuyp0"]
+
+[ext_resource type="Script" uid="uid://e08c270wk1ld" path="res://Scenes/player/player.gd" id="1_e41v5"]
+[ext_resource type="Texture2D" uid="uid://d0wp2c40u3jtk" path="res://Assets/Sprites/Gemini_Generated_Image_r41s6hr41s6hr41s.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://dqrfcv61a7181" path="res://Components/move_component.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://ckyodio8mckaa" path="res://Components/move_input_component.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://bfatyqbamkf06" path="res://Components/spawner_component.gd" id="5_6upyo"]
+[ext_resource type="PackedScene" uid="uid://bwfnaolsnqc6j" path="res://Scenes/laser/laser.tscn" id="6_xxarj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6t5aa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": true,
+"name": &"bank_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": true,
+"name": &"bank_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": true,
+"name": &"center",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node2D"]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_e41v5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6t5aa")
+animation = &"center"
+autoplay = "center"
+
+[node name="MoveComponent" type="Node" parent="."]
+script = ExtResource("2_cvnsp")
+metadata/_custom_type_script = "uid://dqrfcv61a7181"
+
+[node name="MoveInputComponent" type="Node" parent="MoveComponent"]
+script = ExtResource("3_6t5aa")
+metadata/_custom_type_script = "uid://ckyodio8mckaa"
+
+[node name="LeftMuzzle" type="Marker2D" parent="."]
+position = Vector2(-90, 0)
+
+[node name="RightMuzzle" type="Marker2D" parent="."]
+position = Vector2(90, 0)
+
+[node name="SpawnerComponent" type="Node2D" parent="."]
+script = ExtResource("5_6upyo")
+scene = ExtResource("6_xxarj")
+metadata/_custom_type_script = "uid://bfatyqbamkf06"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.4
+autostart = true

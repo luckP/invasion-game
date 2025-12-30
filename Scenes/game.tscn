@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dajfmic0dqnsu"]
+
+[ext_resource type="PackedScene" uid="uid://demmy1dqvuyp0" path="res://Scenes/player/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://ci8wre6bwmahl" path="res://Assets/Backgrounds/Gemini_Generated_Image_2oa1tx2oa1tx2oa1.png" id="2_qxrlw"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ebmjs")]
+position = Vector2(80, 216)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+scale = Vector2(0.105, 0.105)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasModulate"]
+z_index = -1
+offset_left = 1523.8096
+offset_top = -123.809525
+offset_right = 4339.81
+offset_bottom = 1412.1904
+rotation = 1.5707964
+texture = ExtResource("2_qxrlw")
